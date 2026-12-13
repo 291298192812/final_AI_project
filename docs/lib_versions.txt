@@ -1,0 +1,5 @@
+sys version :  3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]
+sys executable :  /usr/bin/python
+matplotlib version :  3.11.2
+numpy version :  2.5.5
+pandas version :  2.3.3

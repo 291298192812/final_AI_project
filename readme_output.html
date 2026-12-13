@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="موضوع-پیشنهاد-دهنده-ی-کتاب">موضوع : پیشنهاد دهنده ی کتاب</h1>
+<hr />
+<h1 id="جدول-توضیحات">جدول توضیحات :</h1>
+<ol type="1">
+<li><p><a href="#fs_exp">ساختار فایل ها</a></p></li>
+<li><p><a href="#cli_exec">نحوه ی اجرا</a></p></li>
+<li><p><a href="#data_cleaning">فیلتر کردن داده ها</a></p></li>
+</ol>
+<hr />
+<p><a name="fs_exp"></a></p>
+<h1 id="ساختار-فایل-ها">ساختار فایل ها :</h1>
+<ul>
+<li><p>دایکتوری src کد های اجرایی را داره</p></li>
+<li><p>دایکتوری scripts کد هایی برای راحت اجرا کردن داره</p></li>
+<li><p>دایکتوری docs فایل های توضیحاتی را دارد مثل مستندات</p></li>
+<li><p>دایکتوری data داده های bookcrossing (BX) خام و کوتاه شده را
+داره</p></li>
+<li><p>فایل cli_manager.py سعی دارد اجرا را راحت تر کنه</p></li>
+<li><p>دایکتوری images عکس های مربوط به یادگیری درس است</p></li>
+</ul>
+<hr />
+<p><a name="cli_exec"></a></p>
+<h2 id="نحوه-ی-اجرا">نحوه ی اجرا</h2>
+<p>در cli این را در حالی که در ریشه ی پروژه هستید بنویسید تا پروژه را
+اجرا کنید :</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/bare_run.sh</span></span></code></pre></div>
+<p>اگر می خواهید با جوپیتر کد را اچرا کنید :</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/start_jupyter.sh</span></span></code></pre></div>
+<p>این سرور جوپیتر رو اجرا می کنه. اگر کار نکرد یعنی setup انجام نشده
+:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/setup.sh</span></span></code></pre></div>
+<hr />
+<p>نکات مربوط به داده ها :</p>
+<h2 id="معنی-نمره-دهی-با-مقدار-صفر">معنی نمره دهی با مقدار صفر</h2>
+<p>بیشتر نمره های داده شده توسط کاربران صفر است، طبق گفته های منبع داده،
+صفر به معنی این است که هیچ نمره ای توسط کاربر داده نشده نه اینکه کاربر
+از آیتم متنفر است</p>
+<h2 id="تراکم">تراکم</h2>
+<p>بعضی از کاربران ممکن است تعداد کمی نظر ثبت کرده باشند و یا بعضی از
+آیتم ها (کتاب ها) تعداد کمی نمره بهشون داده شده باشد، این چیز معنی داری
+زیادی راجب اون کاربر یا کتاب نمی گه و می شه گفت تقریبا انگار رندوم هست و
+غیره که توی قسمت فیلترینگ چک می کنیم</p>
+<p>می توان این ردیف ها رو یا حذف کرد یا جدا کرد، ما برای راحتی حذف می
+کنیم.</p>
+<h2 id="حجم-و-نویز-زیاد">حجم و نویز زیاد</h2>
+<p>داده ها خیلی زیاده ولی بعد از حذف اون هایی که نال دارند و غیره خیلی
+کوچک می شه پس بیشتر کاربران یا کتاب ها دارای نویز هستند یا بی معنی هستند
+پس باید یا حذف شوند یا جایگزین.</p>
+<h2 id="ویژگی-isbn-چیه">ویژگی ISBN چیه</h2>
+<p>این ویژگی خاص است، هر کتاب در دنیا یه کد خاص به نام ISBN دارد پس می
+توان با آن کتاب ها رو تشخیص داد</p>
+<hr />
+<h1 id="انتخاب-خط-کف-یا-baseline">انتخاب خط کف یا baseline</h1>
+<hr />
+<p><a name="data_cleaning"></a></p>
+<h1 id="تمیز-کردن-داده-ها">تمیز کردن داده ها :</h1>
+<hr />
+<p><a name="data_filtering"></a></p>
+<h1 id="فیلتر-کردن-داده-ها">فیلتر کردن داده ها :</h1>
+<hr />
+<h2 id="چرا-فاصله-رو-بر-اساس-کسینوس-حساب-کنیم">چرا فاصله رو بر اساس
+کسینوس حساب کنیم ؟</h2>
+<figure>
+<img src="./images/cosine_1.jpg" alt="image" />
+<figcaption aria-hidden="true">image</figcaption>
+</figure>
+<figure>
+<img src="./images/cosine_2.jpg" alt="image" />
+<figcaption aria-hidden="true">image</figcaption>
+</figure>
+<figure>
+<img src="./images/cosine_3.jpg" alt="image" />
+<figcaption aria-hidden="true">image</figcaption>
+</figure>
+<figure>
+<img src="./images/cosine_4.jpg" alt="imag" />
+<figcaption aria-hidden="true">imag</figcaption>
+</figure>
+<hr />
+<p># الگوریتم baseline :</p>
+<p>معروف ترین baseline برای این نوع سیستم پیشنهاد دهی «معروف ترین یا پر
+امتیاز ترین» آیتم ها است چون اطلاعات معمولا یا در دیتابیس هست یا بر اساس
+نمره دهی آگاهانه ی خود کاربران است.</p>
+<p>مثال : به هر کاربری مه کتاب های فانتزی سرچ کنه، معروف ترین کتاب های
+اون کتگوری رپ نشون می دیم، پس وابسته به ویژگی های یه کاربر خاص نیست، یک
+نتیجه به همه پیشنهاد می شه</p>
+<p>روش پیشنهاد (بر اساس محتوا) :</p>
+<p>ما دو روش معروف داریم که یکی پیشنهاد دهی بر اساس محتوا
+(content-based) هست و اون یکی فیلترینگ مشارکتی (collaborative filtering)
+هست، هر دو خوبی و بدی های خودش رو داره و البته بعضی جاها این دو ترکیبی
+(hybrid) استفاده می شه که سعی کردم که این ترکیبی رو انجام بدم.</p>
+<p>فرض کردم که قراره از این مدل در یک وب سایت استفاده بشه، این معیار ها
+به ذهنم می رسه که مهمه :</p>
+<p>۱ - چه مقدار داده داریم (سایز)</p>
+<p>۲ - با چه سرعتی قراره محتوا تغییر کنه (فرض عددی می گیرم)</p>
+<p>۳ - چه تجربه ی کشفی برای کاربر می خوام داشته باشه (چیز های شبیه همیشه
+باشه یا تنوع هم باشه)</p>
+<p>## مقدار داده</p>
+<p>شروع سرد : وقتی می خوایم با کمبود داده شروع کنیم پس مجبوریم از ویژگی
+های فرعی که می تونن مربوط باشن استفاده کنیم</p>
+<p>مثال کاربر : یک کاربر که تازه ثبت نام کرده، سیستم چیز زیادی راجب بهش
+نمی دونه پس پیشنهاد کردن بهش سخته</p>
+<p>مثال کالا : مثلا اگه یه کالا تازه در سیستم درج شده باشه، کسی بهش
+امتیاز نداده پس اطلاعات تعامل زیادی با کاربران در دسترس نیست</p>
+<p>شروع گرم : وقتی داده به صورت کافی موجود هست که بشه بر اساس تاریخ و
+اطلاعات قبلی حدس زد، این معمولا حالت شروع ایده آل است</p>
+<h2 id="سرعت-تغییر">سرعت تغییر</h2>
+<p>سرعت کند آیتم ها : اگر کتاب ها تنها توسط ادمین سایت اضافه می شود
+معمولا سرعت بارگذاری و اضافه شدن کتاب ها کمتر از تعداد نمره دهی کاربران
+است پس تمرکز کردن روی کتاب ها می تواند سریع تر باشه.</p>
+<p>سرعت بالای آیتم ها : اگر هر کاربر می تواند چند کتاب بارگذاری کند و
+کاربران فعال هستند، تعداد کتاب ها می تواند بسیار سریع رشد کند، حتی سریع
+تر از تعداد نمره دهی کتاب ها چون کاربران معمولا حوصله ی نمره دهی ندارند
+یا طول می کشه که یه کتاب رو بخونند پس تمرکز کردن روی کاربران می تواند
+بهینه تر باشد چون ممکن است کند تر زیاد شود.</p>
+<p>مدل بر اساس محتوا برای حالتی که آیتم ها کند زیاد می شن خوبه ولی مدل
+سازی کاربران (اشتراکی) برای حالتی که آیتم ها سریع زیاد می شن بهتره.</p>
+<p>نتیجه گیری و راه حل احتمالی : انتخاب وزن بین دو مدل باید با استفاده
+از یه تابع نسبی از نرخ تغییر آیتم ها به نرخ رشد تعامل های کاربران
+باشه</p>
+<h2 id="تجربه-ی-کشف-کاربر-تنوع-و-غیره">تجربه ی کشف کاربر (تنوع و
+غیره)</h2>
+<p>اگر همیشه آیتم های مثل هم به کاربر معرفی می شه، در طولانی مدت کاربر
+از تنوع کم خسته می شه که بهش حباب فیلتر (filter bubble) گفته می شه.</p>
+<p>برای حل این مشکل باید دقت و کشف هر دو تا یه حدی به تعادل برسه :</p>
+<p>۱ - دقت (exploitation) : پیشنهاد آیتم های مشابه به سلیقه ی قبلی
+کاربر</p>
+<p>۲ - کشف (exploitation) : معرفی آیتم های حتی کمی متفاوت برای جلو گیری
+از یکنواخت شدن</p>
+<p>ولی خب سوال اصلی اینه که چجوری اصلا باید این رو پیدا سازی کنیم. ساده
+ترین نوع اش که پیدا کردم این بود که پیشنهادات رو بر اساس دو نوع مدل و
+محبوبیت انتخاب کنیم‌.</p>
+<h2 id="معیار-تشابه">معیار تشابه :</h2>
+<p>روش های محاسبه ی فاصله ی Euclidean و Hamiltonian برای تشابه سلیقه
+چندان مناسب نیست چون به طول بردار اختلاف نیز وابسته هستند نه فقط زاویه ی
+بین بردار ها.</p>
+<p>مثال کتاب : فرض کنیم کتاب A و B رو داریم، کتاب A یک موضوع ۱۵ کلمه ای
+داره، کتاب B یک موضوع ۳ کلمه ای داره، هر دو در یک کتگوری فانتزی هستند و
+محتوای مشابهی دارند پس سیستم باید مشابه در نظر بگیرت اشون ولی چون کتاب A
+کلمات بیشتری در موضوع اش داره و موضوع اشون یک ویژگی در مدل هست، بردار
+tf-idf اش به طور مثال طول یا اندازه ی بیشتری دارد پس طول برداری اخلاف
+این دو، به عنوان ||a - b|| خیلی زیاد می شه چون به طول حساس است</p>
+<p>بذار v یه بردار tf-idf باشد :</p>
+<p>||v|| = sqrt((tf-idf_1)^2 + (tf-idf_2)^2 + … + (tf-idf_n)^2)</p>
+<p>روش hamiltonian و روش Euclidean برای اینکار مناسب نیست به دلیل همین
+حساس بودن به طول بردار اختلاف.</p>
+<p>به این می گن سوگیری ناخواسته به طول بردار.</p>
+<p>مثال : اگر یک ماتریس از سلیقه های ژانر یا کتگوری داشته باشیم که هر
+مقدار تعداد کتاب های خوانده شده ی یک کاربر در آن ژانر را نشان می دهد
+:</p>
+<p>Users  Category | Fantasy | Romance Alice | 10 | 0 Bob | 1 | 0</p>
+<p>دو نفر Alice و Bob فانتزی دوست دارند و Romance دوست ندارند پس سلیقه ی
+این دو مشابه است فقط Alice ده برابر بیشتر نسبت به Bob کتاب Fantasy خونده
+پس یک معیار حساس به طول این جا متفاوت می شود در حالی که زاویه ی بین دو
+بردار صفر است.</p>
+<p>روش تشابه کسینوسی (cosine similarity) گزینه ی خوبی است زیرا اگر معیار
+خود را تنها بر اساس کسینوس بگیریم پس تشابه به اختلاف زاویه ی بین دو
+بردار وابسته است و از اندازه ی آن ها مستقل است (بهش حساس نیست) زیرا که
+روی یک دایره با شعاع یک می چرخد و دامنه ی منفی یک تا یک دارد.</p>
+<p>معیار اختلاف سینوسی مقداری بین منفی یک و یک دارد که یعنی نیازی به
+نرمال سازی ندارد چون خودش در یک دایره ی واحد گیر افتاده.</p>
+<p>a . b = |a| . |b| . cos(theta) =&gt; cos(theta) = (a . b) / (|a| .
+|b|)</p>
+<p>فرمول بالا به این معنا است که (a . b) دارای طول a و b و نسبت سایه بر
+اساس زاویه ی بین آن ها است، اگر طول های a و b رو ازش با تقسیم ساده کنیم
+که حذف بشه، فقط نسبت زاویه به عنوان کسینوس می مونه که بر اساس زاویه فقط
+هست.</p>
+<p>let a = (a_1, …, a_n), b = (b_1, …, b_n) عملیات های فرمول در جبر n
+بعدی به صورت زیر است : a . b = sum from i to n of (a_i * b_i) |a| =
+sqrt((a_1)^2 + … + (a_n)^2) |b| = … برای الگوریتم هایی مثل knn فاصله ی
+منفی برامون معنی نداره پس فاصله ی کسینوسی رو اینجوری تعریف می کنند :
+d_cos(a, b) = 1 - cos(theta) بازه اش به صفر تا دو تغییر می کنه یعنی دیگه
+خروجی منفی نداره</p>
+<h1 id="روش-های-حساب-مقدار-خطا">روش های حساب مقدار خطا</h1>
+<p>بعد از اینکه مدل حدس های خود را ارائه داد می توان جمع اختلاف
+Euclidean بین حدس ها و امتیاز های واقعی در داده ی تست رو حساب کرد. بعضی
+تحقیقات نشان می ده که RMSE همیشه به معنی رضایت بالاتر کاربر نیست و صرفا
+وقت می تونه بگه که مدل ما نسبت به داده ها «دقیق» هست یا نه، تنوع و بعضی
+موقع ها پیشنهاد های در ظاهر اشتباه می تونه رضایت کاربر رو بیشتر کنه.</p>
+</body>
+</html>

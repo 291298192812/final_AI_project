@@ -1,0 +1,106 @@
+[IO] reading file data/BX-Book-Ratings.csv
+[IO] reading file data/BX-Books.csv
+[IO] reading file data/BX-Users.csv
+
+book ratings table : 
+
+         User-ID        ISBN  Book-Rating
+0        276725  034545104X            0
+1        276726  0155061224            5
+2        276727  0446520802            0
+3        276729  052165615X            3
+4        276729  0521795028            6
+...         ...         ...          ...
+899994   217740  0440115493            4
+899995   217740  0440175623            0
+899996   217740  0440203856            9
+899997   217740  0440206529            0
+899998   217740  0440213282            8
+
+[899999 rows x 3 columns] 
+
+book books table : 
+
+              ISBN  ...                                        Image-URL-L
+0      0195153448  ...  http://images.amazon.com/images/P/0195153448.0...
+1      0002005018  ...  http://images.amazon.com/images/P/0002005018.0...
+2      0060973129  ...  http://images.amazon.com/images/P/0060973129.0...
+3      0374157065  ...  http://images.amazon.com/images/P/0374157065.0...
+4      0393045218  ...  http://images.amazon.com/images/P/0393045218.0...
+...           ...  ...                                                ...
+79991  0812096673  ...  http://images.amazon.com/images/P/0812096673.0...
+79992  0448060248  ...  http://images.amazon.com/images/P/0448060248.0...
+79993  1558283854  ...  http://images.amazon.com/images/P/1558283854.0...
+79994  0312861745  ...  http://images.amazon.com/images/P/0312861745.0...
+79995  1564588505  ...  http://images.amazon.com/images/P/1564588505.0...
+
+[79996 rows x 8 columns] 
+
+book users table : 
+
+         User-ID                            Location   Age
+0             1                  nyc, new york, usa   NaN
+1             2           stockton, california, usa  18.0
+2             3     moscow, yukon territory, russia   NaN
+3             4           porto, v.n.gaia, portugal  17.0
+4             5  farnborough, hants, united kingdom   NaN
+...         ...                                 ...   ...
+278853   278854               portland, oregon, usa   NaN
+278854   278855  tacoma, washington, united kingdom  50.0
+278855   278856           brampton, ontario, canada   NaN
+278856   278857           knoxville, tennessee, usa   NaN
+278857   278858                dublin, n/a, ireland   NaN
+
+[278858 rows x 3 columns] 
+
+ratings shape :  (899999, 3)
+zero-rating share :  0.6170417967131074
+
+users with >=5 ratings : 17888
+books with >=5 ratings : 33747
+
+users with >=10 ratings : 10255
+books with >=10 ratings : 13673
+
+users with >=15 ratings : 7338
+books with >=15 ratings : 8080
+explicit train rows: 275729, test rows: 68933
+recommendable books (>= 10 ratings): 3170
+Baseline  RMSE = 1.8223   MAE = 1.4704
+[CF] after filter: 50643 ratings, 2778 users, 4225 books
+[CF] thresholds: users >= 20, books >= 10
+[CF] train: 40515  test: 10128
+[CF] matrix: (2743, 4216)  min #neighbors>0: 0
+[CF] global mean: 7.912
+
+[CF] k sweep  (prec/rec @10, positive >= 7)
+  k | trainRMSE | testRMSE |  prec |   rec |   cov | avgPop
+--------------------------------------------------------------
+  1 |     1.988 |    1.970 | 0.336 | 0.977 |  0.70 |   20.1
+  2 |     1.800 |    1.779 | 0.336 | 0.976 |  0.83 |   21.0
+  3 |     1.725 |    1.709 | 0.336 | 0.976 |  0.88 |   21.4
+  4 |     1.684 |    1.681 | 0.336 | 0.976 |  0.91 |   21.7
+  5 |     1.663 |    1.666 | 0.336 | 0.976 |  0.93 |   21.7
+  6 |     1.652 |    1.657 | 0.336 | 0.976 |  0.94 |   21.7
+  7 |     1.645 |    1.652 | 0.336 | 0.976 |  0.95 |   21.6
+  8 |     1.637 |    1.648 | 0.336 | 0.976 |  0.96 |   21.6
+  9 |     1.635 |    1.646 | 0.336 | 0.975 |  0.97 |   21.5
+ 10 |     1.632 |    1.644 | 0.336 | 0.976 |  0.97 |   21.4
+ 11 |     1.628 |    1.643 | 0.336 | 0.976 |  0.98 |   21.3
+ 12 |     1.626 |    1.643 | 0.336 | 0.976 |  0.98 |   21.2
+ 13 |     1.622 |    1.641 | 0.336 | 0.976 |  0.98 |   21.1
+ 14 |     1.619 |    1.641 | 0.336 | 0.976 |  0.98 |   21.0
+ 15 |     1.616 |    1.640 | 0.336 | 0.976 |  0.98 |   20.9
+
+[CF] best k = 15
+
+[CF] === baseline comparison (test RMSE, k=15) ===
+  global-mean baseline : 1.741
+  item-mean baseline   : 1.764
+  kNN                  : 1.640
+
+[CF] === confusion matrix (positive >= 7) ===
+                 pred=0     pred=1
+  actual=0         704       1171
+  actual=1         939       7254
+  accuracy=0.790  precision=0.861  recall=0.885  f1=0.873
